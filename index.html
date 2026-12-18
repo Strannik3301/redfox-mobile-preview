@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Redfox / Yario — Интерактивный стенд (Гость · Партнёр · УК)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: #F8F3EC;
+    color: #1C1712;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .wrap {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 18px 20px 28px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E5D9C7;
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .logo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 30px;
+    font-weight: 700;
+    color: #B38E48;
+    line-height: 1;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #766D61;
+    font-weight: 500;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid #DDD0BE;
+    background: #FFFCF7;
+    color: #1C1712;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover {
+    border-color: #B38E48;
+  }
+  .btn.active {
+    background: #184732;
+    border-color: #184732;
+    color: #FFFFFF;
+  }
+  .btn.gold {
+    background: linear-gradient(90deg, #D5B97F, #B38E48);
+    border-color: transparent;
+    color: #FFFFFF;
+  }
+  .role-switcher {
+    display: none;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .role-switcher.visible {
+    display: flex;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .stage.single {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+  }
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .phone-col.hidden {
+    display: none;
+  }
+  .role-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #DFECE3;
+    color: #184732;
+  }
+  .pill.partner {
+    background: #EFE5D3;
+    color: #6E5B3E;
+  }
+  .pill.uk {
+    background: #184732;
+    color: #E7D09D;
+  }
+  .role-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1C1712;
+  }
+  .bezel {
+    width: 100%;
+    max-width: 375px;
+    aspect-ratio: 375 / 760;
+    background: #1C1712;
+    border-radius: 34px;
+    padding: 9px;
+    box-shadow: 0 18px 40px rgba(45, 34, 18, 0.16);
+    border: 1px solid #3A3126;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #F8F3EC;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #F8F3EC;
+  }
+  .hint {
+    max-width: 375px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #6E6559;
+    text-align: center;
+  }
+  @media (max-width: 1099px) {
+    .stage {
+      grid-template-columns: minmax(0, 400px);
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="logo">Redfox</span>
+        <span class="subtitle">Интерактивный стенд: 3 приложения в браузере (Демо-режим)</span>
+      </div>
+      <div class="controls">
+        <button id="modeAll" class="btn active" type="button">Все 3 рядом</button>
+        <button id="modeSingle" class="btn" type="button">Один экран крупно</button>
+        <button id="toggleAuth" class="btn" type="button">Экран входа: Выкл</button>
+        <button id="resetBtn" class="btn gold" type="button">Сбросить демо</button>
+      </div>
+    </div>
+
+    <div id="roleSwitcher" class="role-switcher">
+      <button class="btn active" data-role="guest" type="button">Гость</button>
+      <button class="btn" data-role="partner" type="button">Партнёр</button>
+      <button class="btn" data-role="uk" type="button">УК</button>
+    </div>
+
+    <div id="stage" class="stage">
+      <div class="phone-col" data-col="guest">
+        <div class="role-head">
+          <span class="pill">Гость</span>
+          <span class="role-title">Redfox Concierge</span>
+        </div>
+        <div class="bezel">
+          <div class="screen">
+            <iframe id="frame-guest" title="Redfox Concierge"></iframe>
+          </div>
+        </div>
+        <div class="hint">Кликните «Цветы» → «Сезонный букет» → «В корзину» → «Отправить партнёру» → чат.</div>
+      </div>
+
+      <div class="phone-col" data-col="partner">
+        <div class="role-head">
+          <span class="pill partner">Партнёр</span>
+          <span class="role-title">Redfox Partner</span>
+        </div>
+        <div class="bezel">
+          <div class="screen">
+            <iframe id="frame-partner" title="Redfox Partner"></iframe>
+          </div>
+        </div>
+        <div class="hint">Нажмите «Принять», откройте заявку → «AI-улучшение ответа», «Вернуть в УК» или «Каталог».</div>
+      </div>
+
+      <div class="phone-col" data-col="uk">
+        <div class="role-head">
+          <span class="pill uk">УК</span>
+          <span class="role-title">Redfox УК</span>
+        </div>
+        <div class="bezel">
+          <div class="screen">
+            <iframe id="frame-uk" title="Redfox УК"></iframe>
+          </div>
+        </div>
+        <div class="hint">Откройте эскалацию → «Взять себе» → «AI-подсказка ответа», вкладки «Обзор» и «Ещё (QR)».</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const ROLES = ['guest', 'partner', 'uk'];
+  let viewMode = window.innerWidth < 1100 ? 'single' : 'all';
+  let activeRole = 'guest';
+  let showAuth = false;
+  let bootNonce = Date.now();
+
+  const stage = document.getElementById('stage');
+  const roleSwitcher = document.getElementById('roleSwitcher');
+  const modeAllBtn = document.getElementById('modeAll');
+  const modeSingleBtn = document.getElementById('modeSingle');
+  const toggleAuthBtn = document.getElementById('toggleAuth');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function frameUrl(role) {
+    return `./app/index.html?role=${role}&auth=${showAuth ? '1' : '0'}&v=${bootNonce}`;
+  }
+
+  function syncFrames(forceReload = false) {
+    for (const role of ROLES) {
+      const visible = viewMode === 'all' || activeRole === role;
+      const col = document.querySelector(`[data-col="${role}"]`);
+      const iframe = document.getElementById(`frame-${role}`);
+      col.classList.toggle('hidden', !visible);
+      if (visible) {
+        const nextUrl = frameUrl(role);
+        if (forceReload || !iframe.getAttribute('src')) {
+          iframe.setAttribute('src', nextUrl);
+        }
+      }
+    }
+  }
+
+  function renderControls() {
+    stage.classList.toggle('single', viewMode === 'single');
+    roleSwitcher.classList.toggle('visible', viewMode === 'single');
+    modeAllBtn.classList.toggle('active', viewMode === 'all');
+    modeSingleBtn.classList.toggle('active', viewMode === 'single');
+    toggleAuthBtn.classList.toggle('active', showAuth);
+    toggleAuthBtn.textContent = `Экран входа: ${showAuth ? 'Вкл' : 'Выкл'}`;
+    for (const btn of roleSwitcher.querySelectorAll('[data-role]')) {
+      btn.classList.toggle('active', btn.dataset.role === activeRole);
+    }
+  }
+
+  modeAllBtn.addEventListener('click', () => {
+    viewMode = 'all';
+    renderControls();
+    syncFrames(false);
+  });
+
+  modeSingleBtn.addEventListener('click', () => {
+    viewMode = 'single';
+    renderControls();
+    syncFrames(false);
+  });
+
+  roleSwitcher.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-role]');
+    if (!btn) return;
+    activeRole = btn.dataset.role;
+    renderControls();
+    syncFrames(false);
+  });
+
+  toggleAuthBtn.addEventListener('click', () => {
+    showAuth = !showAuth;
+    bootNonce = Date.now();
+    renderControls();
+    syncFrames(true);
+  });
+
+  resetBtn.addEventListener('click', () => {
+    bootNonce = Date.now();
+    syncFrames(true);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth < 1100 && viewMode === 'all') {
+      viewMode = 'single';
+      renderControls();
+      syncFrames(false);
+    }
+  });
+
+  renderControls();
+  syncFrames(true);
+</script>
+</body>
+</html>
