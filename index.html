@@ -6,14 +6,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Redfox / Yario — Интерактивный стенд (Гость · Партнёр · УК)</title>
 <style>
+  :root {
+    --bg: #0C0D10;
+    --text: #F5F3EE;
+    --muted: #A6A29A;
+    --border: #232732;
+    --surface: #15171C;
+    --logo: #E5A978;
+    --btn-active-bg: #C45D35;
+    --btn-active-fg: #FFFFFF;
+    --accent-grad: linear-gradient(90deg, #DF8A58, #C45D35);
+    --pill-guest-bg: #142D26;
+    --pill-guest-fg: #4CD3A9;
+    --pill-partner-bg: #332418;
+    --pill-partner-fg: #F0B774;
+    --pill-uk-bg: #C45D35;
+    --pill-uk-fg: #FFFFFF;
+    --bezel: #050507;
+    --bezel-border: #2A2E39;
+    --screen: #0E0F12;
+  }
+  body.theme-light {
+    --bg: #F2F1EE;
+    --text: #141414;
+    --muted: #66635E;
+    --border: #E3E1DB;
+    --surface: #FFFFFF;
+    --logo: #C45D35;
+    --btn-active-bg: #141414;
+    --btn-active-fg: #FFFFFF;
+    --accent-grad: linear-gradient(90deg, #D66F47, #C45D35);
+    --pill-guest-bg: #E6F4EF;
+    --pill-guest-fg: #0F766E;
+    --pill-partner-bg: #FBEAE3;
+    --pill-partner-fg: #A84A26;
+    --pill-uk-bg: #141414;
+    --pill-uk-fg: #FFFFFF;
+    --bezel: #141414;
+    --bezel-border: #2B2B2B;
+    --screen: #F7F7F5;
+  }
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
     padding: 0;
     min-height: 100%;
-    background: #F8F3EC;
-    color: #1C1712;
+    background: var(--bg);
+    color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background 0.2s ease, color 0.2s ease;
   }
   .wrap {
     max-width: 1460px;
@@ -27,7 +68,7 @@
     justify-content: space-between;
     gap: 14px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #E5D9C7;
+    border-bottom: 1px solid var(--border);
     margin-bottom: 18px;
   }
   .brand {
@@ -40,12 +81,12 @@
     font-style: italic;
     font-size: 30px;
     font-weight: 700;
-    color: #B38E48;
+    color: var(--logo);
     line-height: 1;
   }
   .subtitle {
     font-size: 13px;
-    color: #766D61;
+    color: var(--muted);
     font-weight: 500;
   }
   .controls {
@@ -55,9 +96,9 @@
     gap: 8px;
   }
   .btn {
-    border: 1px solid #DDD0BE;
-    background: #FFFCF7;
-    color: #1C1712;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
     padding: 8px 14px;
     border-radius: 999px;
     font-size: 13px;
@@ -66,15 +107,15 @@
     transition: all 0.15s ease;
   }
   .btn:hover {
-    border-color: #B38E48;
+    border-color: var(--logo);
   }
   .btn.active {
-    background: #184732;
-    border-color: #184732;
-    color: #FFFFFF;
+    background: var(--btn-active-bg);
+    border-color: var(--btn-active-bg);
+    color: var(--btn-active-fg);
   }
   .btn.gold {
-    background: linear-gradient(90deg, #D5B97F, #B38E48);
+    background: var(--accent-grad);
     border-color: transparent;
     color: #FFFFFF;
   }
@@ -116,52 +157,52 @@
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #DFECE3;
-    color: #184732;
+    background: var(--pill-guest-bg);
+    color: var(--pill-guest-fg);
   }
   .pill.partner {
-    background: #EFE5D3;
-    color: #6E5B3E;
+    background: var(--pill-partner-bg);
+    color: var(--pill-partner-fg);
   }
   .pill.uk {
-    background: #184732;
-    color: #E7D09D;
+    background: var(--pill-uk-bg);
+    color: var(--pill-uk-fg);
   }
   .role-title {
     font-size: 15px;
     font-weight: 700;
-    color: #1C1712;
+    color: var(--text);
   }
   .bezel {
     width: 100%;
     max-width: 375px;
     aspect-ratio: 375 / 760;
-    background: #1C1712;
+    background: var(--bezel);
     border-radius: 34px;
     padding: 9px;
-    box-shadow: 0 18px 40px rgba(45, 34, 18, 0.16);
-    border: 1px solid #3A3126;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+    border: 1px solid var(--bezel-border);
   }
   .screen {
     width: 100%;
     height: 100%;
     border-radius: 26px;
     overflow: hidden;
-    background: #F8F3EC;
+    background: var(--screen);
   }
   iframe {
     width: 100%;
     height: 100%;
     border: 0;
     display: block;
-    background: #F8F3EC;
+    background: var(--screen);
   }
   .hint {
     max-width: 375px;
     margin-top: 10px;
     font-size: 12.5px;
     line-height: 1.4;
-    color: #6E6559;
+    color: var(--muted);
     text-align: center;
   }
   @media (max-width: 1099px) {
@@ -177,9 +218,10 @@
     <div class="topbar">
       <div class="brand">
         <span class="logo">Redfox</span>
-        <span class="subtitle">Интерактивный стенд v2.0: 3 приложения в браузере (Гость · Партнёр · УК)</span>
+        <span class="subtitle" id="subtitleText">Интерактивный стенд v2.1: Dark Luxury (Гость · Партнёр · УК)</span>
       </div>
       <div class="controls">
+        <button id="toggleTheme" class="btn active" type="button">Тема: Тёмная</button>
         <button id="modeAll" class="btn active" type="button">Все 3 рядом</button>
         <button id="modeSingle" class="btn" type="button">Один экран крупно</button>
         <button id="toggleAuth" class="btn" type="button">Экран входа: Выкл</button>
@@ -204,7 +246,7 @@
             <iframe id="frame-guest" title="Redfox Concierge"></iframe>
           </div>
         </div>
-        <div class="hint">Кликните «Цветы» → «Сезонный букет» → «В корзину» → «Отправить партнёру» → чат.</div>
+        <div class="hint">6 реальных категорий: Цветы, Яхты, СПА и массаж, Авто и байки, Обмен валюты, Консьерж 24/7 + продление проживания.</div>
       </div>
 
       <div class="phone-col" data-col="partner">
@@ -217,7 +259,7 @@
             <iframe id="frame-partner" title="Redfox Partner"></iframe>
           </div>
         </div>
-        <div class="hint">Нажмите «Принять», откройте заявку → «AI-улучшение ответа», «Вернуть в УК» или «Каталог».</div>
+        <div class="hint">Быстрые ответы, AI-улучшение, «+ Предложить» в каталоге и переключатель Онлайн / Пауза в профиле.</div>
       </div>
 
       <div class="phone-col" data-col="uk">
@@ -230,7 +272,7 @@
             <iframe id="frame-uk" title="Redfox УК"></iframe>
           </div>
         </div>
-        <div class="hint">Откройте эскалацию → «Взять себе» → «AI-подсказка ответа», вкладки «Обзор» и «Ещё (QR)».</div>
+        <div class="hint">Эскалации, приоритет, «Согласовать продление», внутренние заметки и активные бронирования во вкладке «Ещё».</div>
       </div>
     </div>
   </div>
@@ -240,17 +282,20 @@
   let viewMode = window.innerWidth < 1100 ? 'single' : 'all';
   let activeRole = 'guest';
   let showAuth = false;
+  let theme = 'dark';
   let bootNonce = Date.now();
 
   const stage = document.getElementById('stage');
+  const subtitleText = document.getElementById('subtitleText');
   const roleSwitcher = document.getElementById('roleSwitcher');
+  const toggleThemeBtn = document.getElementById('toggleTheme');
   const modeAllBtn = document.getElementById('modeAll');
   const modeSingleBtn = document.getElementById('modeSingle');
   const toggleAuthBtn = document.getElementById('toggleAuth');
   const resetBtn = document.getElementById('resetBtn');
 
   function frameUrl(role) {
-    return `./app/index.html?role=${role}&auth=${showAuth ? '1' : '0'}&v=${bootNonce}`;
+    return `./app/index.html?role=${role}&auth=${showAuth ? '1' : '0'}&theme=${theme}&v=${bootNonce}`;
   }
 
   function syncFrames(forceReload = false) {
@@ -269,6 +314,11 @@
   }
 
   function renderControls() {
+    document.body.classList.toggle('theme-light', theme === 'light');
+    toggleThemeBtn.textContent = theme === 'dark' ? 'Тема: Тёмная' : 'Тема: Светлая';
+    toggleThemeBtn.classList.toggle('active', theme === 'dark');
+    const themeName = theme === 'dark' ? 'Dark Luxury' : 'Resort Luxury';
+    subtitleText.textContent = `Интерактивный стенд v2.1: ${themeName} (Гость · Партнёр · УК)`;
     stage.classList.toggle('single', viewMode === 'single');
     roleSwitcher.classList.toggle('visible', viewMode === 'single');
     modeAllBtn.classList.toggle('active', viewMode === 'all');
@@ -279,6 +329,13 @@
       btn.classList.toggle('active', btn.dataset.role === activeRole);
     }
   }
+
+  toggleThemeBtn.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    bootNonce = Date.now();
+    renderControls();
+    syncFrames(true);
+  });
 
   modeAllBtn.addEventListener('click', () => {
     viewMode = 'all';
