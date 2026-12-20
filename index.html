@@ -12,16 +12,16 @@
     --muted: #A6A29A;
     --border: #232732;
     --surface: #15171C;
-    --logo: #E6C584;
-    --btn-active-bg: #D9B46E;
-    --btn-active-fg: #141414;
-    --accent-grad: linear-gradient(180deg, #F1D79E, #D9B46E, #BC9145);
-    --pill-guest-bg: #132D24;
-    --pill-guest-fg: #53E0AF;
-    --pill-partner-bg: #332614;
-    --pill-partner-fg: #F1D79E;
-    --pill-uk-bg: #D9B46E;
-    --pill-uk-fg: #141414;
+    --logo: #E5A978;
+    --btn-active-bg: #C45D35;
+    --btn-active-fg: #FFFFFF;
+    --accent-grad: linear-gradient(90deg, #DF8A58, #C45D35);
+    --pill-guest-bg: #142D26;
+    --pill-guest-fg: #4CD3A9;
+    --pill-partner-bg: #332418;
+    --pill-partner-fg: #F0B774;
+    --pill-uk-bg: #C45D35;
+    --pill-uk-fg: #FFFFFF;
     --bezel: #050507;
     --bezel-border: #2A2E39;
     --screen: #0E0F12;
@@ -218,7 +218,7 @@
     <div class="topbar">
       <div class="brand">
         <span class="logo">Redfox</span>
-        <span class="subtitle" id="subtitleText">Интерактивный стенд v2.1: Dark Luxury (Гость · Партнёр · УК)</span>
+        <span class="subtitle" id="subtitleText">Интерактивный стенд v2.2: Dark Luxury (Гость · Партнёр · УК)</span>
       </div>
       <div class="controls">
         <button id="toggleTheme" class="btn active" type="button">Тема: Тёмная</button>
@@ -318,7 +318,7 @@
     toggleThemeBtn.textContent = theme === 'dark' ? 'Тема: Тёмная' : 'Тема: Светлая';
     toggleThemeBtn.classList.toggle('active', theme === 'dark');
     const themeName = theme === 'dark' ? 'Dark Luxury' : 'Resort Luxury';
-    subtitleText.textContent = `Интерактивный стенд v2.1: ${themeName} (Гость · Партнёр · УК)`;
+    subtitleText.textContent = `Интерактивный стенд v2.2: ${themeName} (Гость · Партнёр · УК)`;
     stage.classList.toggle('single', viewMode === 'single');
     roleSwitcher.classList.toggle('visible', viewMode === 'single');
     modeAllBtn.classList.toggle('active', viewMode === 'all');
