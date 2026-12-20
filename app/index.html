@@ -41,6 +41,18 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        for (var r of regs) { r.unregister(); }
+      });
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function(keys) {
+        for (var k of keys) { if (k.indexOf('flutter') !== -1) { caches.delete(k); } }
+      });
+    }
+  </script>
+  <script src="flutter_bootstrap.js?v=2a7b2f1" async></script>
 </body>
 </html>
